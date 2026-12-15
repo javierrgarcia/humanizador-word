@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Revisor de estilo humano</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <style>
+    :root { --ink:#222; --muted:#666; --line:#e2e2e2; --s3:#d9534f; --s2:#e0a526; --s1:#8a8a8a; --accent:#3b4cca; }
+    * { box-sizing: border-box; }
+    body { margin:0; padding:14px; font:14px/1.45 "Segoe UI", system-ui, sans-serif; color:var(--ink); }
+    h1 { font-size:16px; margin:0 0 4px; }
+    p.hint { margin:0 0 12px; color:var(--muted); font-size:12px; }
+    .row { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px; }
+    button { font:inherit; padding:6px 10px; border:1px solid var(--line); background:#fff; border-radius:4px; cursor:pointer; }
+    button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+    button:disabled { opacity:.5; cursor:default; }
+    label.opt { display:block; font-size:12px; color:var(--muted); margin:2px 0; }
+    textarea { width:100%; min-height:120px; font:inherit; padding:6px; border:1px solid var(--line); border-radius:4px; margin-bottom:8px; }
+    #summary { margin:12px 0; padding:10px; border:1px solid var(--line); border-radius:6px; display:none; }
+    #summary .lvl { font-weight:600; }
+    #summary .small { color:var(--muted); font-size:12px; }
+    .chips { display:flex; gap:6px; margin-top:6px; }
+    .chip { font-size:12px; padding:1px 8px; border-radius:10px; color:#fff; }
+    .chip.s3 { background:var(--s3); } .chip.s2 { background:var(--s2); } .chip.s1 { background:var(--s1); }
+    ul#list { list-style:none; margin:0; padding:0; }
+    li.f { border-left:4px solid var(--s1); padding:6px 8px; margin:0 0 8px; background:#fafafa; cursor:pointer; }
+    li.f.s3 { border-color:var(--s3); } li.f.s2 { border-color:var(--s2); }
+    li.f:hover { background:#f0f2ff; }
+    .f .name { font-weight:600; font-size:12px; }
+    .f .snip { font-family:Consolas, monospace; font-size:12px; background:#fff; border:1px solid var(--line); padding:2px 4px; margin:3px 0; word-break:break-word; }
+    .f .fix { font-size:12px; color:var(--muted); }
+    #status { font-size:12px; color:var(--muted); min-height:16px; margin-top:6px; }
+    footer { margin-top:16px; font-size:11px; color:var(--muted); border-top:1px solid var(--line); padding-top:8px; }
+  </style>
+</head>
+<body>
+  <h1>Revisor de estilo humano</h1>
+  <p class="hint">Marca frases y estructuras típicas de texto automático. Es una guía de estilo, no un detector de IA: revisa cada aviso.</p>
+
+  <div id="wordControls">
+    <div class="row">
+      <button id="btnDoc" class="primary">Revisar documento</button>
+      <button id="btnSel">Revisar selección</button>
+      <button id="btnClear">Quitar resaltado</button>
+    </div>
+    <label class="opt"><input type="checkbox" id="optHighlight" checked> Resaltar en el documento</label>
+    <label class="opt"><input type="checkbox" id="optComments"> Añadir un comentario por hallazgo</label>
+    <label class="opt"><input type="checkbox" id="optWeak"> Incluir señales débiles</label>
+  </div>
+
+  <div id="pasteControls" style="display:none">
+    <p class="hint">Modo de prueba (fuera de Word): pega un texto.</p>
+    <textarea id="pasteBox"></textarea>
+    <div class="row"><button id="btnPaste" class="primary">Revisar texto</button></div>
+    <label class="opt"><input type="checkbox" id="optWeakPaste"> Incluir señales débiles</label>
+  </div>
+
+  <div id="status"></div>
+  <div id="summary"></div>
+  <ul id="list"></ul>
+
+  <footer>«Quitar resaltado» borra todo el resaltado del documento, incluido el que hayas puesto tú.</footer>
+
+  <script src="rules.js"></script>
+  <script src="taskpane.js"></script>
+</body>
+</html>
